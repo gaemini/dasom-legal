@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="14%" y1="0%" x2="86%" y2="100%">
+      <stop offset="0%" stop-color="#26A0FF"/>
+      <stop offset="48%" stop-color="#0E6CE0"/>
+      <stop offset="100%" stop-color="#0842A0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="24%" cy="18%" r="62%">
+      <stop offset="0%" stop-color="#78CAFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#78CAFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="backBubble" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8DBFF" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#5EB3FF" stop-opacity="0.28"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="20" stdDeviation="26" flood-color="#042256" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed square background (no pre-rounded corners, no alpha) -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- Optical centering group -->
+  <g transform="translate(8, -10)">
+    <!-- Back translated speech bubble (top-right, clean soft rounded bubble) -->
+    <rect x="336" y="218" width="516" height="416" rx="132" fill="url(#backBubble)"/>
+
+    <!-- Foreground main speech/caption bubble (solid crisp white) -->
+    <g filter="url(#softShadow)">
+      <path d="M 294 316
+               H 592
+               C 672 316 736 380 736 460
+               V 584
+               C 736 664 672 728 592 728
+               H 382
+               L 254 816
+               C 238 827 218 812 225 794
+               L 258 708
+               C 205 685 172 638 172 584
+               V 460
+               C 172 380 236 316 294 316 Z"
+            fill="#FFFFFF"/>
+    </g>
+
+    <!-- Live sound-wave + caption bars inside foreground bubble -->
+    <rect x="266" y="428" width="166" height="46" rx="23" fill="#0B57D0"/>
+    <rect x="454" y="428" width="188" height="46" rx="23" fill="#2196F3" opacity="0.42"/>
+
+    <rect x="266" y="504" width="278" height="46" rx="23" fill="#0E6CE0"/>
+    <rect x="566" y="504" width="76" height="46" rx="23" fill="#2196F3" opacity="0.72"/>
+
+    <rect x="266" y="580" width="212" height="46" rx="23" fill="#0B57D0" opacity="0.88"/>
+  </g>
+</svg>
